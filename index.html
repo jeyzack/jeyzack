@@ -33,21 +33,32 @@
             padding:20px;
             text-align:center;
             box-shadow: 0 0 15px #b826ff;
+            position:sticky;
+            top:0;
+            z-index:100;
         }
         nav a {
             color:#ddd;
             text-decoration:none;
             margin:0 24px;
             font-size:19px;
+            padding:8px 16px;
+            border-radius:4px;
+            transition:all 0.3s;
         }
-        nav a:hover {
+        nav a:hover, nav a.activo {
             color:#b826ff;
             text-shadow: 0 0 8px #b826ff;
+            background:rgba(184, 38, 255, 0.1);
         }
         section {
             padding:60px 25px;
             max-width:1100px;
             margin:0 auto;
+            display:none;
+        }
+        section.visible {
+            display:block;
         }
         h2 {
             color:#b826ff;
@@ -90,6 +101,7 @@
             border-radius:4px;
             margin-top:14px;
             box-shadow: 0 0 15px #b826ff;
+            transition:all 0.3s;
         }
         button:hover {
             box-shadow: 0 0 25px #b826ff;
@@ -110,16 +122,20 @@
         <p>Dark • Emo • Underground 🖤</p>
     </header>
     <nav>
-        <a href="#inicio">Inicio</a>
-        <a href="#acerca-de-mi">Acerca de mí</a>
-        <a href="#musica">Música</a>
-        <a href="#tienda">Tienda</a>
-        <a href="#contacto">Contacto</a>
+        <a href="#inicio" class="enlace-nav activo" data-seccion="inicio">Inicio</a>
+        <a href="#acerca-de-mi" class="enlace-nav" data-seccion="acerca-de-mi">Acerca de mí</a>
+        <a href="#musica" class="enlace-nav" data-seccion="musica">Música</a>
+        <a href="#tienda" class="enlace-nav" data-seccion="tienda">Tienda</a>
+        <a href="#contacto" class="enlace-nav" data-seccion="contacto">Contacto</a>
     </nav>
-    <section id="inicio">
+
+    <!-- INICIO → Solo bienvenido -->
+    <section id="inicio" class="visible">
         <h2>Bienvenido</h2>
         <p>Espacio oficial, aquí encuentras toda mi música, mercancía y contenido.</p>
     </section>
+
+    <!-- ACERCA DE MÍ → Solo tu biografía y foto -->
     <section id="acerca-de-mi">
         <h2>Acerca de mí</h2>
         <div class="foto-principal">
@@ -128,10 +144,14 @@
         <h3 class="introduccion-titulo">Introducción</h3>
         <p>Juan Alberto Miranda Pérez, o Juan, siempre fue un niño raro, diferente a los demás o al menos eso es lo que dice de si mismo en la actualidad. Desde que tenía 5 años aprendió a tocar el piano; siempre mostro ser de talento nato para la musica y tenia un buen oído musical, la música siempre había estado presente en su vida, pero solo era algo que hacía por puro gusto, sin imaginar que años después se convertiría en su mundo entero...</p>
     </section>
+
+    <!-- MÚSICA → Solo contenido de música -->
     <section id="musica">
         <h2>Música</h2>
         <p>En esta sección puedes poner enlaces a tus canciones, reproductores, etc.</p>
     </section>
+
+    <!-- TIENDA → Solo productos -->
     <section id="tienda">
         <h2>Tienda 🛒</h2>
         <div class="tienda-item">
@@ -145,12 +165,39 @@
             <button>Comprar</button>
         </div>
     </section>
+
+    <!-- CONTACTO → Solo redes -->
     <section id="contacto">
         <h2>Contacto</h2>
         <p>Aquí pon tus redes sociales, correo, etc.</p>
     </section>
+
     <footer>
         <p>© 2026 Jeyzack — Todos los derechos reservados 🖤</p>
     </footer>
+
+    <script>
+        // Mostrar solo la sección seleccionada
+        const enlaces = document.querySelectorAll('.enlace-nav');
+        const secciones = document.querySelectorAll('section');
+
+        enlaces.forEach(enlace => {
+            enlace.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Quitar clase activo de todos los enlaces
+                enlaces.forEach(el => el.classList.remove('activo'));
+                // Agregar clase activo al enlace clickeado
+                this.classList.add('activo');
+                
+                // Ocultar todas las secciones
+                secciones.forEach(sec => sec.classList.remove('visible'));
+                // Mostrar solo la sección seleccionada
+                const seccionId = this.getAttribute('data-seccion');
+                document.getElementById(seccionId).classList.add('visible');
+                window.scrollTo({top: 0, behavior: 'smooth'});
+            });
+        });
+    </script>
 </body>
 </html>
